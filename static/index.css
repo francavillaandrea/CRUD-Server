@@ -822,9 +822,32 @@ textarea:focus-visible {
     overflow-wrap: anywhere;
 }
 
+#divDettagli:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+}
+
+#divDettagli:empty::before {
+    max-width: 190px;
+    color: #98a4b7;
+    content: "Select a record to see its details here.";
+    font-size: 11px;
+    line-height: 1.7;
+}
+
 #divDettagli strong {
+    display: inline-block;
+    min-width: 35%;
+    margin: 0 7px 7px 0;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #f0f3f9;
     color: #33445e;
     font-weight: 750;
+    line-height: 1.5;
 }
 
 #divDettagli textarea {
@@ -1054,6 +1077,7 @@ html[data-theme="dark"] #mainTable tbody tr td:last-of-type div:nth-of-type(3) {
 }
 
 html[data-theme="dark"] #divDettagli strong {
+    background: #293858;
     color: #e0e8f4;
 }
 
