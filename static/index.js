@@ -1,5 +1,26 @@
 "use strict"
 
+const themeToggle = document.getElementById("themeToggle")
+const themeToggleIcon = themeToggle.querySelector("i")
+const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label")
+
+function setTheme(theme) {
+    const isDark = theme === "dark"
+    document.documentElement.dataset.theme = isDark ? "dark" : "light"
+    themeToggle.setAttribute("aria-pressed", String(isDark))
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme")
+    themeToggle.title = isDark ? "Switch to light theme" : "Switch to dark theme"
+    themeToggleIcon.className = `fas ${isDark ? "fa-sun" : "fa-moon"}`
+    themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode"
+}
+
+setTheme(localStorage.getItem("crud-studio-theme") === "dark" ? "dark" : "light")
+themeToggle.addEventListener("click", function () {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
+    setTheme(nextTheme)
+    localStorage.setItem("crud-studio-theme", nextTheme)
+})
+
 const divFilters = document.querySelector(".card")
 const table = document.getElementById("mainTable")
 const thead = table.querySelector("thead")

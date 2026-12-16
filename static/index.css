@@ -120,6 +120,43 @@ textarea {
     font-weight: 650;
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #e1e7f0;
+    border-radius: 10px;
+    background: white;
+    color: #53647b;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    background: #f5f7fb;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid rgba(71, 120, 239, .3);
+    outline-offset: 2px;
+}
+
+.theme-toggle i {
+    color: var(--blue);
+}
+
 .status-pulse,
 .footer-dot {
     width: 7px;
@@ -842,6 +879,202 @@ textarea:focus-visible {
     vertical-align: middle;
 }
 
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8eef8;
+    --muted: #a4b1c5;
+    --line: #2b3b52;
+    --paper: #1b2a40;
+    --canvas: #111a29;
+    --shadow: 0 18px 48px rgba(0, 0, 0, .2);
+}
+
+html[data-theme="dark"] body {
+    background:
+        radial-gradient(ellipse at 9% 0%, rgba(71, 120, 239, .1), transparent 34rem),
+        var(--canvas);
+}
+
+html[data-theme="dark"] .topbar {
+    border-bottom-color: rgba(192, 207, 228, .12);
+}
+
+html[data-theme="dark"] .brand-mark,
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .topbar-status {
+    border-color: #34445c;
+    background: #1b2a40;
+    color: #c4d0e1;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: #263750;
+}
+
+html[data-theme="dark"] .topbar-status {
+    color: #b7c5d9;
+}
+
+html[data-theme="dark"] .overview,
+html[data-theme="dark"] .filter-card .card-header {
+    background: var(--paper);
+}
+
+html[data-theme="dark"] .metric-icon,
+html[data-theme="dark"] .section-icon {
+    background: #293858;
+    color: #a9c0ff;
+}
+
+html[data-theme="dark"] .metric-icon-green {
+    background: #1d403f;
+    color: #65dec0;
+}
+
+html[data-theme="dark"] .btn-outline-light {
+    border-color: #3a4b64;
+    background: #24344c;
+    color: #d3dcec;
+}
+
+html[data-theme="dark"] .btn-outline-light:hover {
+    background: #2c3e58;
+    color: white;
+}
+
+html[data-theme="dark"] .filter-card .card-header,
+html[data-theme="dark"] .data-workspace,
+html[data-theme="dark"] .filter-tag,
+html[data-theme="dark"] .filter-control .form-control,
+html[data-theme="dark"] .choice-chip span,
+html[data-theme="dark"] #mainTable thead th,
+html[data-theme="dark"] #mainTable tbody tr td:last-of-type div,
+html[data-theme="dark"] #divDettagli textarea {
+    border-color: #2e3e55;
+    background-color: #1b2a40;
+    color: #dce5f2;
+}
+
+html[data-theme="dark"] .filter-tag,
+html[data-theme="dark"] .filter-control .form-control,
+html[data-theme="dark"] .choice-chip span,
+html[data-theme="dark"] #mainTable thead th,
+html[data-theme="dark"] #divDettagli textarea {
+    background-color: #17263a;
+}
+
+html[data-theme="dark"] .filter-control label,
+html[data-theme="dark"] .gender-control legend,
+html[data-theme="dark"] .panel-heading,
+html[data-theme="dark"] #mainTable,
+html[data-theme="dark"] #mainTable tbody td,
+html[data-theme="dark"] #divDettagli {
+    color: #b7c4d7;
+}
+
+html[data-theme="dark"] .filter-tag,
+html[data-theme="dark"] .table-caption,
+html[data-theme="dark"] #mainTable thead th {
+    color: #9aaac1;
+}
+
+html[data-theme="dark"] .filter-control .form-control:focus {
+    border-color: #718de0;
+    box-shadow: 0 0 0 3px rgba(71, 120, 239, .18);
+}
+
+html[data-theme="dark"] .choice-chip input:checked + span {
+    border-color: #718de0;
+    background: #293858;
+    color: #bfd0ff;
+}
+
+html[data-theme="dark"] .btn-danger-soft {
+    border-color: #583b45;
+    background: #352833;
+    color: #f0aaa5;
+}
+
+html[data-theme="dark"] .btn-danger-soft:hover {
+    border-color: #76505b;
+    background: #43303b;
+}
+
+html[data-theme="dark"] .data-hint {
+    color: #9aaac1;
+}
+
+html[data-theme="dark"] .collection-column {
+    background: #17263a;
+}
+
+html[data-theme="dark"] .panel-heading {
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] #divCollections label span {
+    color: #aebbd0;
+}
+
+html[data-theme="dark"] #divCollections label span::before {
+    background: #6f809a;
+}
+
+html[data-theme="dark"] #divCollections label input:checked + span {
+    border-color: #3b4e70;
+    background: #293858;
+    color: #c4d2ff;
+}
+
+html[data-theme="dark"] #divCollections label input:checked + span::before {
+    background: #88a6f5;
+}
+
+html[data-theme="dark"] #mainTable thead th {
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] #mainTable tbody tr:hover {
+    background: #22334b;
+}
+
+html[data-theme="dark"] #mainTable tbody td {
+    border-color: #26374e;
+    color: #bdc9da;
+}
+
+html[data-theme="dark"] #mainTable tbody tr td:last-of-type div:hover {
+    border-color: #465e82;
+    background-color: #293b55;
+}
+
+html[data-theme="dark"] #mainTable tbody tr td:last-of-type div:nth-of-type(3) {
+    border-color: #583b45;
+    background-color: #352833;
+}
+
+html[data-theme="dark"] #divDettagli strong {
+    color: #e0e8f4;
+}
+
+html[data-theme="dark"] #divDettagli textarea {
+    color: #dce5f2;
+}
+
+html[data-theme="dark"] #divDettagli .btn-secondary {
+    border-color: #3a4b64;
+    background: #24344c;
+    color: #c4d0e1;
+}
+
+html[data-theme="dark"] .footer {
+    color: #9aa8be;
+}
+
+html[data-theme="dark"] .footer > span:first-child {
+    color: #c0ccdc;
+}
+
 @media (max-width: 1100px) {
     .app-shell {
         width: min(100% - 40px, 1000px);
@@ -886,6 +1119,21 @@ textarea:focus-visible {
         gap: 7px;
         padding: 7px 9px;
         font-size: 10px;
+    }
+
+    .topbar-status {
+        display: none;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        min-height: 38px;
+        padding: 0;
+    }
+
+    .theme-toggle-label {
+        display: none;
     }
 
     .hero {
