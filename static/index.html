@@ -1,157 +1,175 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CRUD Server</title>
-    <link rel="icon" href="img/icoVallauri.png" type="image/png" />
+    <meta name="theme-color" content="#101b2c">
+    <title>CRUD Studio | Vallauri</title>
+    <link rel="icon" href="img/icoVallauri.png" type="image/png">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
     <link rel="stylesheet" href="./index.css">
-	
-	<script src="./jquery-3.5.1.min.js"></script>
+    <script src="./jquery-3.5.1.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-	<script src="./myFetch.js"></script>
-	<script defer src="./index.js"></script>
- </head>
+    <script src="./myFetch.js"></script>
+    <script defer src="./index.js"></script>
+</head>
 
 <body>
- <div class="container-fluid">
-  <div class="row">
-	<div class='col-xl-2'></div>
-	<div class='col-xl-8 col-sm-12'>
+    <div class="container-fluid app-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Vallauri CRUD Studio home">
+                <span class="brand-mark">
+                    <img src="img/icoVallauri.png" alt="">
+                </span>
+                <span class="brand-copy">
+                    <span class="brand-name">VALLAURI <span>LAB</span></span>
+                    <span class="brand-caption">DATA MANAGEMENT STUDIO</span>
+                </span>
+            </a>
+            <div class="topbar-status">
+                <span class="status-pulse"></span>
+                <span>Workspace ready</span>
+            </div>
+        </header>
 
-		<!-- LOGO SUPERIORE -->
-		<div class="text-center" style="padding:15px">
-			<img src="img/vallauri.jpg" class="img-fluid">
-		</div>
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">DATABASE CONTROL CENTER <span></span></p>
+                    <h1>Your data, <em>in focus.</em></h1>
+                    <p class="hero-description">Browse collections, inspect records, and manage your data from one place.</p>
+                </div>
+                <div class="institution-mark">
+                    <img src="img/vallauri.jpg" alt="Istituto Vallauri">
+                </div>
+            </section>
 
-		<!-- *********************** Intestazione ************************** -->
-		<div id="divIntestazione" class='row'>
-			<div class="col-sm-4">
-				<span>Collection: </span>
-				<strong> </strong>
-			</div>
-			<div class="col-sm-3">
-				<span>Documents: </span>
-				<strong> </strong>
-			</div>
-			<div class="col-sm-2">
-			</div>
-			<div class='col-sm-1'>
-				<button  class="btn btn-success btn-sm" id="btnAdd">
-					Add 
-				</button>
-			</div>
-			<div class='col-sm-2'>
-				<button  class="btn btn-success btn-sm" id="btnUpdate">
-					Update 
-				</button>
-			</div>
-		</div>
+            <section id="divIntestazione" class="overview" aria-label="Collection overview">
+                <div class="overview-metric">
+                    <span class="metric-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                    <span class="metric-copy">
+                        <span class="metric-label">ACTIVE COLLECTION</span>
+                        <strong></strong>
+                    </span>
+                </div>
+                <div class="overview-metric">
+                    <span class="metric-icon metric-icon-green"><i class="fas fa-database" aria-hidden="true"></i></span>
+                    <span class="metric-copy">
+                        <span class="metric-label">RECORDS FOUND</span>
+                        <strong></strong>
+                    </span>
+                </div>
+                <div class="overview-actions">
+                    <button class="btn btn-success" id="btnAdd" type="button">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Add record
+                    </button>
+                    <button class="btn btn-outline-light" id="btnUpdate" type="button">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i> Bulk update
+                    </button>
+                </div>
+            </section>
 
-		<!-- ************************** FILTERS *************************** -->
-		<div class="card">
-			<div class="card-header bg-secondary text-white font-weight-bold">
-				Filters
-			</div>
-			<div class="card-body">
-				<div class='row'>
-					<!-- ListBox Hair  -->
-				    <div class="col-sm-4 form-group text-center" 
-					     id="divHair">
-					  <div class="form-check-inline">
-						<label for="lstHair" 
-						       class="checkbox-inline font-weight-bold" 
-						       style="padding-right:10px"> 
-							   Hair: 
-						</label>                            
-						<select class="form-control" id="lstHair">
-							<option>All</option>
-							<option>Blonde</option>
-							<option>Brown</option>
-							<option>Grey</option>
-						</select>
-					  </div>	
-					</div>
-					
-					<div class='col-sm-1'> </div>
-					
-					<div class='col-sm-4 form-group'>
-						<div class="form-check-inline">
-							<span class="font-weight-bold" 
-							      style="padding-right:10px">
-								Gender:  
-							</span>
-							<label class="form-check-label">
-								<input type="checkbox" class="form-check-input"
-								       value="M">M
-							</label>
-						</div>
-						<div class="form-check-inline">
-							<label class="form-check-label">
-								<input type="checkbox" class="form-check-input"
-								       value="F">F
-							</label>
-						</div>
-					</div>
+            <section class="card filter-card" aria-label="Collection filters">
+                <div class="card-header">
+                    <div class="section-title">
+                        <span class="section-icon"><i class="fas fa-filter" aria-hidden="true"></i></span>
+                        <span>
+                            <strong>Quick filters</strong>
+                            <small>Refine your collection results</small>
+                        </span>
+                    </div>
+                    <span class="filter-tag">UNICORNS</span>
+                </div>
+                <div class="card-body">
+                    <div class="filter-control" id="divHair">
+                        <label for="lstHair">Hair color</label>
+                        <select class="form-control" id="lstHair">
+                            <option>All</option>
+                            <option>Blonde</option>
+                            <option>Brown</option>
+                            <option>Grey</option>
+                        </select>
+                    </div>
+                    <fieldset class="gender-control">
+                        <legend>Gender</legend>
+                        <label class="choice-chip">
+                            <input type="checkbox" value="M">
+                            <span>M</span>
+                        </label>
+                        <label class="choice-chip">
+                            <input type="checkbox" value="F">
+                            <span>F</span>
+                        </label>
+                    </fieldset>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" id="btnFind" type="button">
+                            <i class="fas fa-search" aria-hidden="true"></i> Apply filters
+                        </button>
+                        <button class="btn btn-danger-soft" id="btnDelete" type="button">
+                            <i class="far fa-trash-alt" aria-hidden="true"></i> Delete matches
+                        </button>
+                    </div>
+                </div>
+            </section>
 
-					<div class='col-sm-3'>
-					 <button class="btn btn-success btn-sm" id="btnFind">
-						  Find
-				     </button>
-					 <button class="btn btn-success btn-sm" id="btnDelete">
-						  Delete
-				     </button>
-					</div>					 
-				</div> 
-			</div>
-		</div>
+            <section class="card data-card" aria-label="Collection data">
+                <div class="data-card-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE</p>
+                        <h2>Collections &amp; records</h2>
+                    </div>
+                    <span class="data-hint"><i class="fas fa-mouse-pointer" aria-hidden="true"></i> Select a record to inspect it</span>
+                </div>
 
-		<!-- *********************** Main Section ************************* -->
-		<div class="card">
-			<div class="card-body">
-				<div class='row'>
+                <div class="row data-workspace">
+                    <aside class="col-xl-2 col-lg-3 col-md-4 collection-column">
+                        <div class="panel-heading">
+                            <span>Collections</span>
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </div>
+                        <nav id="divCollections" aria-label="Collections">
+                            <label>
+                                <input type="radio" name="optCollections">
+                                <span></span>
+                            </label>
+                        </nav>
+                    </aside>
 
-					<!-- collections -->
-					<div class='col-xl-2 col-sm-12'>
-						<div class="bg-secondary" id="divCollections">
-							<label>
-								<input type="radio" name="optCollections">
-								<span>  </span>
-							</label>
-						</div>
-					</div>
+                    <section class="col-xl-6 col-lg-9 col-md-8 records-column" aria-label="Records">
+                        <div class="panel-heading records-heading">
+                            <span>Records</span>
+                            <span class="table-caption">SELECT A ROW FOR DETAILS</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="mainTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" width="45%">ID</th>
+                                        <th scope="col" width="20%">name</th>
+                                        <th scope="col" width="35%" aria-label="Actions"></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </section>
 
-					<!-- tabella-->
-					<div class='col-xl-6 col-sm-12'>
-						<div class="table-responsive ">
-							<table class="table table-hover" id="mainTable">
-								<thead class="bg-secondary" style="color:white">
-									<tr>
-										<th width="45%">ID</th>
-										<th width="20%">name</th>
-										<th width="35%"></th>
-									</tr>
-								</thead>
-								<tbody>
-								</tbody>
-							</table>
-						</div>
-					</div>
+                    <section class="col-xl-4 col-lg-12 detail-column" aria-label="Record details">
+                        <div class="panel-heading">
+                            <span>Record details</span>
+                            <i class="far fa-id-card" aria-hidden="true"></i>
+                        </div>
+                        <div id="divDettagli"></div>
+                    </section>
+                </div>
+            </section>
+        </main>
 
-					<!-- dettagli-->
-					<div class='col-xl-4 col-sm-12' id="divDettagli">
-						<!--textarea></textarea-->
-					</div>
-				</div>
-			</div>
-		</div>
-		
-	</div>
-	<div class='col-xl-2'></div>
-  </div>
-  
- </div>
+        <footer class="footer">
+            <span>VALLAURI <b>LAB</b></span>
+            <span>CRUD SERVER <i class="footer-dot"></i> DATA CONSOLE</span>
+        </footer>
+    </div>
 </body>
 </html>
