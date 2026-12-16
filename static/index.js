@@ -26,12 +26,58 @@ const table = document.getElementById("mainTable")
 const thead = table.querySelector("thead")
 const tbody = table.querySelector("tbody")
 const divDettagli = document.getElementById("divDettagli")
+const tableSearch = document.getElementById("tableSearch")
+const recordSearchCount = document.getElementById("recordSearchCount")
+const tableEmptyState = document.getElementById("tableEmptyState")
+const tableEmptyTitle = document.getElementById("tableEmptyTitle")
+const tableEmptyMessage = document.getElementById("tableEmptyMessage")
 
 // avvio
 let currentCollection = "";
 divFilters.style.display = "none"
 btnAdd.disabled = true
 btnUpdate.disabled = true
+
+function filterVisibleRecords() {
+    const rows = Array.from(tbody.rows)
+    const query = tableSearch.value.trim().toLocaleLowerCase()
+    let visibleCount = 0
+
+    for (const row of rows) {
+        const matches = row.textContent.toLocaleLowerCase().includes(query)
+        row.hidden = !matches
+        if (matches) visibleCount++
+    }
+
+    recordSearchCount.textContent = `${visibleCount} / ${rows.length}`
+    tableEmptyState.hidden = visibleCount > 0
+
+    if (!currentCollection) {
+        tableEmptyTitle.textContent = "Choose a collection"
+        tableEmptyMessage.textContent = "Its records will appear here, ready to explore."
+    } else if (rows.length === 0) {
+        tableEmptyTitle.textContent = "Nothing here yet"
+        tableEmptyMessage.textContent = "This collection does not contain any records."
+    } else {
+        tableEmptyTitle.textContent = "No matches found"
+        tableEmptyMessage.textContent = "Try another search to find the record you need."
+    }
+}
+
+tableSearch.addEventListener("input", filterVisibleRecords)
+document.addEventListener("keydown", function (event) {
+    const target = event.target
+    const isTyping = target instanceof HTMLElement &&
+        (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+
+    if (event.key === "/" && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault()
+        tableSearch.focus()
+    } else if (event.key === "Escape" && document.activeElement === tableSearch) {
+        tableSearch.value = ""
+        filterVisibleRecords()
+    }
+})
 
 getCollections()
 
@@ -133,6 +179,7 @@ async function getData(filters = {}) {
             divDettagli.innerHTML = "";
         });
 
+        filterVisibleRecords();
     }
     else
         alert(httpResponse.status + " : " + httpResponse.err)

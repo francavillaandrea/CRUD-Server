@@ -145,7 +145,19 @@
                     <section class="col-xl-6 col-lg-9 col-md-8 records-column" aria-label="Records">
                         <div class="panel-heading records-heading">
                             <span>Records</span>
-                            <span class="table-caption">SELECT A ROW FOR DETAILS</span>
+                            <div class="records-tools">
+                                <label class="table-search" for="tableSearch">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                    <input id="tableSearch" type="search" aria-label="Search loaded records" placeholder="Search loaded records" autocomplete="off">
+                                    <kbd>/</kbd>
+                                </label>
+                                <span class="record-count" id="recordSearchCount" aria-live="polite">0 / 0</span>
+                            </div>
+                        </div>
+                        <div class="table-empty-state" id="tableEmptyState" aria-live="polite">
+                            <span class="empty-state-icon"><i class="fas fa-satellite-dish" aria-hidden="true"></i></span>
+                            <strong id="tableEmptyTitle">Choose a collection</strong>
+                            <span id="tableEmptyMessage">Its records will appear here, ready to explore.</span>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-hover" id="mainTable">
